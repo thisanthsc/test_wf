@@ -9,11 +9,9 @@ on:
 jobs:      
   job1:
     runs-on: ubuntu-latest
-
-  outputs:
-    output1: ${{ steps.step1.outputs.message}}
-
-  steps:
+    outputs:
+      output1: ${{ steps.step1.outputs.message}}
+    steps:
     - name: Generate output1
       id: step1
       run: |
@@ -21,25 +19,22 @@ jobs:
 
   job2:
     runs-on: ubuntu-latest
-
-  outputs:
-    output2: ${{ steps.step2.outputs.numbers}}
-
-  steps:
+    outputs:
+      output2: ${{ steps.step2.outputs.numbers}}
+    steps:
      - name: Generate output2
        id: step2
        run: |
-         for 1 in (1...10)
+         for i in {1...10}
          do 
-         echo "$i"
+           echo "$i"
          done
          echo "numbers=$(seq -s ',' 1 10)" >> "$GITHUB_OUTPUT"
 
-   job3:
+  job3:
     needs: [job1, job2]
     runs-on: ubuntu-latest
-
-  steps:
+    steps:
       - name: Display output1 and output2
         env:
           job1_output: ${{needs.job1.outputs.output1}}
