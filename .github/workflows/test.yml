@@ -1,0 +1,55 @@
+name: Test workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  
+jobs:
+      
+  job1:
+    runs-on: ubuntu-latest
+
+  outputs:
+    output1: ${{ steps.step1.outputs.message}}
+
+  steps:
+    - name: Generate output1
+      id: step1
+      run: |
+        echo "message= Hello World!" >> "$GITHUB_OUTPUT"
+
+   job2:
+     runs-on: ubuntu-latest
+
+  outputs:
+      output2: ${{ steps.steps2.outputs.message}}
+
+  steps:
+     - name: Generate output2
+       id: step2
+       run: |
+         for i in (1...10)
+         do 
+         echo "$i"
+         done
+         echo "numbers=$(seq -s ',' 1 10)" >> "$GITHUB_OUTPUT"
+
+    job3:
+      needs: [job1, job2]
+      runs-on: ubuntu-latest
+
+    steps:
+      - name: Display output1 and output2
+        env:
+          job1_output: ${{needs.job1.outputs.output1}}
+          job2_output: &{{needs.job2.outputs.output2}}
+        run: |
+          echo "job 1 output: $job1_output"
+          echo "job 2 output: $job2_output"
+      
+      
+
+    
+     
